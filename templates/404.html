@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}404 - Link Tidak Ditemukan | SnipLink{% endblock %}
+
+{% block content %}
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh; text-align: center; padding: 40px 20px;">
+    <div class="glass-card animate-fade-in-up" style="max-width: 480px; width: 100%; padding: 48px 40px;">
+        <div style="font-size: 80px; margin-bottom: 16px; line-height: 1;">🔗</div>
+        <h1 style="font-size: 64px; font-weight: 800; font-family: var(--font-heading); background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 8px; line-height: 1;">404</h1>
+        <h2 style="font-size: 20px; font-weight: 600; margin-bottom: 12px; color: var(--text-primary);">Link Tidak Ditemukan</h2>
+        <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 32px; line-height: 1.6;">
+            Link pendek yang Anda akses tidak ada, sudah dihapus, atau mungkin salah pengetikan.
+        </p>
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+            <a href="{{ url_for('home') }}" class="btn btn-gradient" style="text-decoration: none; padding: 12px 28px; width: auto;">
+                Ke Beranda
+            </a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary" style="text-decoration: none; padding: 12px 28px; width: auto;">
+                Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

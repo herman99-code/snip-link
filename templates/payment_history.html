@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Riwayat Pembayaran - SnipLink{% endblock %}
+
+{% block content %}
+<div class="glass-card animate-fade-in-up" style="max-width: 800px; margin: 0 auto;">
+    
+    <!-- Title and Header -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 0; font-family: var(--font-heading);">Riwayat Pembayaran</h2>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary" style="width: auto; padding: 8px 16px; font-size: 13px;">
+            <span>Dashboard</span>
+        </a>
+    </div>
+
+    <!-- Payment List -->
+    {% if payments %}
+        <div class="table-responsive">
+            <table class="glass-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Metode Transfer</th>
+                        <th>Jumlah</th>
+                        <th>Status</th>
+                        <th>Tanggal Transaksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in payments %}
+                        <tr class="stagger-item-row" style="opacity: 0; transform: translateY(10px); transition: all 0.4s ease;">
+                            <td style="font-family: var(--font-heading); font-weight: 600; color: var(--accent-cyan); font-size: 13px;">{{ p.order_id }}</td>
+                            <td>
+                                {% if p.payment_type %}
+                                    <span class="badge" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); color: var(--text-primary); text-transform: uppercase;">{{ p.payment_type }}</span>
+                                {% else %}
+                                    <span style="color: var(--text-muted); font-size: 13px;">-</span>
+                                {% endif %}
+                            </td>
+                            <td style="font-weight: 600; font-size: 14px;">Rp {{ "{:,}".format(p.amount).replace(",", ".") }}</td>
+                            <td>
+                                {% if p.status == "success" %}
+                                    <span class="badge badge-success">Berhasil</span>
+                                {% elif p.status == "pending" %}
+                                    <span class="badge badge-pending">Menunggu</span>
+                                {% else %}
+                                    <span class="badge badge-failed">Gagal</span>
+                                {% endif %}
+                            </td>
+                            <td style="color: var(--text-secondary); font-size: 13px; white-space: nowrap;">{{ p.created_at }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <!-- Empty State Design -->
+        <div style="text-align: center; padding: 48px 24px;">
+            <div style="display: inline-flex; align-items: center; justify-content: center; width: 80px; height: 80px; background: rgba(255,255,255,0.03); border-radius: 50%; margin-bottom: 20px; color: var(--text-muted);">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="12" y1="4" x2="12" y2="20"></line><line x1="2" y1="12" x2="22" y2="12"></line></svg>
+            </div>
+            <h4 style="font-size: 18px; margin-bottom: 8px;">Belum ada transaksi</h4>
+            <p style="font-size: 14px; max-width: 320px; margin: 0 auto 24px auto; color: var(--text-secondary);">Riwayat transaksi pembayaran Tripay Anda akan terdaftar otomatis di sini.</p>
+            <div style="max-width: 200px; margin: 0 auto;">
+                <a href="{{ url_for('payment.pricing') }}">
+                    <button class="btn btn-gradient">Upgrade Premium</button>
+                </a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.addEventListener("DOMContentLoaded", () => {
+        // Table row animations stagger entrance
+        document.querySelectorAll(".stagger-item-row").forEach((row, idx) => {
+            setTimeout(() => {
+                row.style.opacity = "1";
+                row.style.transform = "translateY(0)";
+            }, 300 + idx * 50);
+        });
+    });
+</script>
+{% endblock %}

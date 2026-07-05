@@ -1,0 +1,7 @@
+flask
+flask-login
+supabase
+python-dotenv
+validators
+requests
+dnspython

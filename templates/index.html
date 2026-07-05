@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}SnipLink - Singkatkan URL Anda dalam Sekejap{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="glass-card animate-fade-in-up" style="text-align: center; padding: 64px 32px; margin-bottom: 40px;">
+    <div style="display: flex; justify-content: center; margin-bottom: 24px;">
+        <div class="logo-icon-container animate-float" style="width: 70px; height: 70px; border-radius: 20px;">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="logo-svg">
+                <circle cx="6" cy="6" r="3" stroke="#fff"></circle>
+                <circle cx="6" cy="18" r="3" stroke="#fff"></circle>
+                <line x1="20" y1="4" x2="8.12" y2="15.88" stroke="#fff"></line>
+                <line x1="14.47" y1="14.48" x2="20" y2="20" stroke="#fff"></line>
+                <line x1="8.12" y1="8.12" x2="12" y2="12" stroke="#fff"></line>
+            </svg>
+        </div>
+    </div>
+    
+    <div style="display: inline-flex; justify-content: center; margin-bottom: 16px; max-width: 100%;">
+        <h1 class="typing-text" style="font-size: 32px; font-weight: 700; background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Pendekkan URL-mu dalam Sekejap ✂️</h1>
+    </div>
+    
+    <p style="font-size: 17px; max-width: 600px; margin: 0 auto 32px auto; color: var(--text-secondary);">
+        Singkatkan link panjang Anda secara instan. Lacak analitik klik secara real-time, buat alias kustom premium, dan bagikan dengan aman ke mana saja.
+    </p>
+    
+    <div style="max-width: 240px; margin: 0 auto;">
+        <a href="{{ url_for('auth.register') }}">
+            <button class="btn btn-gradient pulse-glow" style="width: 100%;">Mulai Gratis Sekarang</button>
+        </a>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 40px;">
+    <!-- Feature 1 -->
+    <div class="glass-card stagger-item hover-glow" style="margin-bottom: 0;">
+        <div style="background: rgba(124, 58, 237, 0.15); width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: var(--accent-violet);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+        </div>
+        <h3 style="font-size: 20px; margin-bottom: 8px;">⚡ Super Cepat</h3>
+        <p style="font-size: 14px;">Pendekkan tautan URL apa pun hanya dengan satu klik. Pengalihan super cepat kurang dari 100ms.</p>
+    </div>
+
+    <!-- Feature 2 -->
+    <div class="glass-card stagger-item hover-glow" style="margin-bottom: 0; animation-delay: 0.1s;">
+        <div style="background: rgba(6, 182, 212, 0.15); width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: var(--accent-cyan);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </div>
+        <h3 style="font-size: 20px; margin-bottom: 8px;">🔒 Aman & Terlindungi</h3>
+        <p style="font-size: 14px;">Tautan Anda aman dari spam. Kami memblokir rujukan berbahaya dan mengamankan data pengguna.</p>
+    </div>
+
+    <!-- Feature 3 -->
+    <div class="glass-card stagger-item hover-glow" style="margin-bottom: 0; animation-delay: 0.2s;">
+        <div style="background: rgba(16, 185, 129, 0.15); width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: var(--success);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        </div>
+        <h3 style="font-size: 20px; margin-bottom: 8px;">📊 Analitik Detail</h3>
+        <p style="font-size: 14px;">Lacak jumlah klik total, sistem operasi, browser, hingga asal IP pengunjung link Anda secara real-time.</p>
+    </div>
+</div>
+
+<!-- Counter Stats Section -->
+<div class="glass-card animate-on-scroll" style="padding: 24px; text-align: center; border-color: rgba(6, 182, 212, 0.25);">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 24px;">
+        <div>
+            <h4 style="font-size: 32px; font-weight: 700; margin-bottom: 4px; background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;"><span class="count-up" data-target="12450">0</span>+</h4>
+            <p style="font-size: 13px; color: var(--text-secondary);">Links Created</p>
+        </div>
+        <div style="border-left: 1px solid var(--border-glass); padding-left: 20px;">
+            <h4 style="font-size: 32px; font-weight: 700; margin-bottom: 4px; background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;"><span class="count-up" data-target="86420">0</span>+</h4>
+            <p style="font-size: 13px; color: var(--text-secondary);">Total Clicks</p>
+        </div>
+        <div style="border-left: 1px solid var(--border-glass); padding-left: 20px;">
+            <h4 style="font-size: 32px; font-weight: 700; margin-bottom: 4px; background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;"><span class="count-up" data-target="99">0</span>.9%</h4>
+            <p style="font-size: 13px; color: var(--text-secondary);">Server Uptime</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Add visible class to stagger items after load
+    window.addEventListener("load", () => {
+        document.querySelectorAll(".stagger-item").forEach((el, index) => {
+            setTimeout(() => {
+                el.classList.add("visible");
+            }, index * 100);
+        });
+        
+        // Add visible to animate-on-scroll element
+        const aos = document.querySelector(".animate-on-scroll");
+        if (aos) {
+            setTimeout(() => {
+                aos.classList.add("visible");
+            }, 300);
+        }
+    });
+</script>
+{% endblock %}
